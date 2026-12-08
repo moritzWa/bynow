@@ -69,3 +69,11 @@ g.ev:focus { outline: none; }
 #tip .t-note { color: var(--muted); }
 #tip .t-date { color: var(--muted); font-size: 12px; margin-top: 4px; }
 #tip .t-cmp { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--grid); font-weight: 600; color: var(--you); }
+.mast { display:flex; align-items:baseline; gap:16px; padding-bottom:18px; margin-bottom:34px; border-bottom:1px solid var(--tick); }
+.mast strong { font-size:24px; letter-spacing:-1.5px; }
+.mast span { color:var(--muted); font:12px ui-monospace,monospace; }
+.cap .who { font-size:clamp(26px,3vw,44px); line-height:1.15; letter-spacing:-.05em; margin-bottom:8px; }
+.cap .tag { display:inline-block; letter-spacing:0; margin-left:12px; }
+.panel { margin-top:32px; }
+.progress { height:2px; }
+#tip { border-radius:4px; box-shadow:0 2px 9px #0001; }

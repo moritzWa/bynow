@@ -25,7 +25,7 @@ async function load() {
   let profile = s.profile;
   if (!profile) profile = await profileFromFile();
   if (!profile && new URLSearchParams(location.search).has("demo")) profile = await fetchProfile("sample/sample-profile.json");
-  return { profile, settings: { count: 2, pinned: [], ...(s.settings || {}) } };
+  return { profile, settings: { count: 1, pinned: [], ...(s.settings || {}) } };
 }
 
 async function fetchProfile(url) {
@@ -51,9 +51,30 @@ function build({ profile, settings }, now = new Date()) {
   return { user, pool, settings };
 }
 
-function shuffle() {
-  picks = pickPeople(state.pool, { count: state.settings.count, pinned: state.settings.pinned, exclude: picks.map((p) => p.id) });
-  if (picks.length < state.settings.count) picks = pickPeople(state.pool, { count: state.settings.count, pinned: state.settings.pinned });
+async function shuffle() {
+  await navigator.locks.request('bynow-rotation', async () => {
+    const { rotation = {} } = await getAll(['rotation']);
+    const byId = new Map(state.pool.map(p => [p.id,p]));
+    const shortlist = state.settings.pinned.filter(id => byId.has(id));
+    const ids = [...new Set(shortlist.length ? shortlist : byId.keys())].sort();
+    const signature = JSON.stringify(ids);
+    let queue = rotation.signature === signature ? rotation.queue : [];
+    const drawn = [];
+    while (drawn.length < Math.min(state.settings.count, ids.length)) {
+      if (!queue.length) {
+        queue = [...ids];
+        for (let i = queue.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i+1));
+          [queue[i],queue[j]] = [queue[j],queue[i]];
+        }
+        const rank = id => drawn.includes(id) ? 2 : Number((rotation.last || []).includes(id));
+        queue.sort((a,b) => rank(a)-rank(b));
+      }
+      drawn.push(queue.shift());
+    }
+    await setAll({ rotation: { signature, queue, last: drawn } });
+    picks = drawn.map(id => byId.get(id));
+  });
 }
 
 // ---------- caption ----------
@@ -66,10 +87,11 @@ function caption(p, user) {
     return `${who}<div class="at">Died at ${formatAge(p.currentAge)}. You are already ${formatAge(age - p.currentAge)} years past that age.</div>`;
   }
   const { last, next } = atAge(p, age);
+  if (!p.deceased && age > p.currentAge && last) return who + '<div class="at">Latest recorded milestone: <b>' + esc(last.title) + "</b>, at about age " + Math.round(last.age) + ".</div>";
   const major = lastMajorAtAge(p, age) || last;
   let text;
   if (!major) {
-    text = `At ${formatAge(age)}, ${esc(p.name)} had not started yet.`;
+    text = `At ${formatAge(age)}, ${esc(p.name)} had no earlier milestone recorded here.`;
   } else {
     text = `At ${formatAge(age)}, ${esc(p.name)}${p.name.endsWith("s") ? "'" : "'s"} latest milestone was <b>${esc(major.title)}</b> <span class="m">(age ${formatAge(major.age)})</span>.`;
   }
@@ -198,7 +220,7 @@ function render() {
   const left = user.deathAge - user.currentAge;
   const pct = Math.min(100, (user.currentAge / user.deathAge) * 100);
   app.innerHTML = `
-    <div class="head">
+    <header class="mast"><strong>ByNow</strong><span>On the clock</span></header><div class="head">
       <div class="stats">
         <div class="stat"><div class="num you" id="age">${user.currentAge.toFixed(7)}</div><div class="lbl">your age</div></div>
         <div class="stat"><div class="num">${Math.round(left * 52.18).toLocaleString("en-US")}</div><div class="lbl">weeks left, est.</div></div>
@@ -213,13 +235,13 @@ function render() {
     <div class="progress-note">${pct.toFixed(0)}% of an average lifespan lived. The death estimate is a statistical average for your age and sex, not a prediction.</div>
     ${picks.map((p) => `<section class="panel"><div class="cap">${caption(p, user)}</div>${panelSvg(p, user, W, axisMax, levels)}</section>`).join("")}
   `;
-  document.getElementById("shuffle").onclick = () => { shuffle(); render(); };
+  document.getElementById("shuffle").onclick = async () => { await shuffle(); render(); };
   startAgeTicker(user);
   document.getElementById("setup").onclick = () => openSetup();
 }
 
 function renderEmpty() {
-  app.innerHTML = `<div class="empty"><h1>Meanwhile, at your age…</h1>
+  app.innerHTML = `<div class="empty"><h1>ByNow</h1>
     <p>See your life on one timeline next to people who built something big, with an honest estimate of how much time is left. Setup takes two minutes.</p>
     <button class="btn primary" id="setup">Set up your timeline</button>
     <p style="margin-top:18px;font-size:13px"><a href="?demo" style="color:var(--muted)">Preview with a sample profile</a></p></div>`;
@@ -262,7 +284,7 @@ app.addEventListener("focusout", () => { tipEl.hidden = true; });
   const loaded = await load();
   if (!loaded.profile) return renderEmpty();
   state = build(loaded);
-  shuffle();
+  await shuffle();
   render();
   let t;
   window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(render, 120); });

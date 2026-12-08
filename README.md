@@ -1,4 +1,4 @@
-# Meanwhile (working name)
+# ByNow
 
 A Chrome new-tab extension. Every new tab shows your life on one horizontal timeline next to one or two people who built something big, aligned by age, with an estimated death for everyone.
 
@@ -40,6 +40,5 @@ tools/shot.sh                  headless screenshot of a page
 
 ## Open questions
 
-- Name. "Meanwhile" is a placeholder.
 - Which people ship by default, and whether to let users add their own from a shared list.
 - Whether the user's lane should zoom in on the last ~10 years so recent events are not crowded.

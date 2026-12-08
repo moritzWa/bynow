@@ -68,9 +68,9 @@ try {
   console.log("new tab url", nt.url());
   const panels = await nt.locator("svg.chart").count();
   console.log("panels", panels);
-  if (panels !== 2) fail("expected 2 panels");
+  if (panels !== 1) fail("expected one default comparison");
   const age1 = await nt.textContent("#age");
-  await nt.waitForTimeout(400);
+  await nt.waitForTimeout(3300);
   const age2 = await nt.textContent("#age");
   if (age1 === age2) fail("age ticker not ticking");
 
@@ -96,7 +96,19 @@ try {
   await nt.reload();
   await nt.waitForSelector("svg.chart");
   if ((await nt.locator("svg.chart").count()) !== 1) fail("count=1 not applied");
-  await nt.screenshot({ path: path.join(out, "newtab-one.png") });
+  const seen = new Set();
+  const size = await ob.locator('#people input').count();
+  for (let i = 0; i < size + 1; i++) {
+    const tab = await ctx.newPage();
+    await tab.goto('chrome://newtab');
+    const who = await tab.locator('.who').innerText();
+    if (i === 0) await tab.evaluate(() => chrome.storage.local.remove('rotation'));
+    else if (seen.has(who)) fail('Repeated before exhausting rotation: ' + who);
+    else seen.add(who);
+    if (who.includes('Brendan Foody')) await tab.screenshot({path:path.join(out,'foody.png')});
+    await tab.close();
+  }
+  console.log('Distinct people in a full rotation:', seen.size);
   console.log(process.exitCode ? "E2E FAILED" : "E2E OK");
 } catch (e) {
   fail(e.stack || e);

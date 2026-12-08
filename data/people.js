@@ -5,6 +5,26 @@
 const e = (date, title, major = false, note = "") => ({ date, title, major, note });
 
 export const PEOPLE = [
+  // Birth year only. Milestone ages for Foody are approximate.
+  // https://geniuses.club/prodigies/brendan-foody
+  // https://getleadwave.io/dossier/mercor-ceo
+  { id: "brendan-foody", name: "Brendan Foody", born: "2003", sex: "male", tagline: "Mercor · approximate ages", events: [
+    e("2023-01", "Co-founds Mercor", true),
+    e("2023", "Leaves Georgetown to build Mercor"),
+    e("2024", "Receives a Thiel Fellowship"),
+    e("2024-09", "Mercor raises a $30M Series A", true),
+    e("2025-02", "Mercor raises a $100M Series B"),
+    e("2025-10", "Mercor reaches a $10B valuation", true),
+  ] },
+  // https://www.nvidia.com/en-us/about-nvidia/corporate-timeline/
+  { id: "jensen-huang", name: "Jensen Huang", born: "1963-02-17", sex: "male", tagline: "NVIDIA", events: [
+    e("1993-04-05", "Co-founds NVIDIA", true),
+    e("1999-01", "Takes NVIDIA public"),
+    e("1999-08", "Introduces the GeForce 256", true),
+    e("2006", "Introduces CUDA", true),
+    e("2016", "Delivers the first DGX-1 to OpenAI", true),
+    e("2018", "Introduces NVIDIA RTX"),
+  ] },
   {
     id: "peter-thiel", name: "Peter Thiel", born: "1967-10-11", sex: "male", tagline: "PayPal, Palantir, Founders Fund",
     events: [
