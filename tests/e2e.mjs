@@ -68,7 +68,9 @@ try {
   console.log("new tab url", nt.url());
   const panels = await nt.locator("svg.chart").count();
   console.log("panels", panels);
-  if (panels !== 1) fail("expected one default comparison");
+  if (panels !== 2) fail("expected two default comparisons");
+  const charts = await nt.locator("svg.chart").evaluateAll(nodes => nodes.map(n => ({top:n.getBoundingClientRect().top,bottom:n.getBoundingClientRect().bottom})));
+  if (charts[0].bottom > charts[1].top || charts[1].bottom > nt.viewportSize().height) fail("Stacked charts do not fit: " + JSON.stringify(charts));
   const age1 = await nt.textContent("#age");
   await nt.waitForTimeout(3300);
   const age2 = await nt.textContent("#age");
@@ -77,8 +79,8 @@ try {
   await nt.screenshot({ path: path.join(out, "newtab.png") });
 
   // tooltip on a their-lane major dot
-  const dot = nt.locator("svg.chart").first().locator("g.ev:has(circle.dot.them.major)").first();
-  await dot.hover({ force: true });
+  const dot = nt.locator("svg.chart").first().locator("g.ev:has(circle.dot.them.major) text.ttl").first();
+  await dot.hover();
   await nt.waitForTimeout(200);
   const tipVisible = await nt.locator("#tip").isVisible();
   if (!tipVisible) fail("tooltip not shown");

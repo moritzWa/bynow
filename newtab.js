@@ -25,7 +25,7 @@ async function load() {
   let profile = s.profile;
   if (!profile) profile = await profileFromFile();
   if (!profile && new URLSearchParams(location.search).has("demo")) profile = await fetchProfile("sample/sample-profile.json");
-  return { profile, settings: { count: 1, pinned: [], ...(s.settings || {}) } };
+  return { profile, settings: { count: 2, pinned: [], ...(s.settings || {}) } };
 }
 
 async function fetchProfile(url) {
@@ -212,10 +212,10 @@ function render() {
   const W = Math.max(860, Math.min(1480, document.documentElement.clientWidth) - 64);
   const axisMax = Math.max(80, Math.ceil(Math.max(user.deathAge, ...picks.map((p) => p.deathAge)) / 10) * 10);
   const count = picks.length;
-  const avail = window.innerHeight - 170;
+  const avail = window.innerHeight - 210;
   const perPanel = avail / Math.max(1, count) - 56;
   let levels = 3;
-  while (levels > 2 && 2 * (levels * LH + 12) + 80 > perPanel + 70) levels--;
+  while (levels > 1 && 2 * (levels * LH + 12) + 80 > perPanel) levels--;
 
   const left = user.deathAge - user.currentAge;
   const pct = Math.min(100, (user.currentAge / user.deathAge) * 100);

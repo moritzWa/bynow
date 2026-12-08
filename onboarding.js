@@ -128,7 +128,7 @@ async function init() {
     $("sex").value = p.sex || ""; $("eda").value = p.estDeathAge || "";
     $("status").textContent = ""; 
   }
-  $("count").value = String(stored.settings?.count || 1);
+  $("count").value = String(stored.settings?.count || 2);
   renderPeople(); refreshPrompts();
 
   ["name", "birthdate", "sex", "eda"].forEach((id) => $(id).addEventListener("input", () => { refreshPrompts(); checkPaste(); }));
