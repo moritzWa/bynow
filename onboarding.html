@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meanwhile · Setup</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Meanwhile, at your age…</h1>
+      <p class="lede">Every new tab puts your life on one timeline next to people who built something big, with an honest estimate of how much time is left. Setup takes two minutes, and everything stays on this computer.</p>
+    </header>
+
+    <section class="card">
+      <h2><span class="n">1</span>About you</h2>
+      <div class="grid">
+        <label>First name<input id="name" type="text" placeholder="Alex" autocomplete="off"></label>
+        <label>Birthdate<input id="birthdate" type="date"></label>
+        <label>Sex, for the life expectancy estimate
+          <select id="sex"><option value="">Average of both</option><option value="male">Male</option><option value="female">Female</option></select>
+        </label>
+        <label>Expected age at death (optional)<input id="eda" type="number" min="40" max="120" placeholder="auto"></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">2</span>Your timeline</h2>
+      <p class="hint">Your AI assistant already knows your story. Copy a prompt, give it to the assistant, and paste its answer back.</p>
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-mode="chat" role="tab">Chat assistant</button>
+        <button class="tab" data-mode="agent" role="tab">Coding agent (writes the file)</button>
+      </div>
+
+      <div id="mode-chat">
+        <textarea id="prompt-chat" class="prompt" readonly rows="9"></textarea>
+        <div class="row"><button class="btn primary" id="copy-chat">Copy prompt</button><span class="hint" id="copied-chat"></span></div>
+        <label class="block">Paste the assistant's answer here
+          <textarea id="paste" rows="8" placeholder='{ "birthdate": "1998-12-01", "events": [ ... ] }'></textarea>
+        </label>
+        <div id="status" class="status" aria-live="polite"></div>
+        <div class="row"><button class="btn primary" id="save">Save and open a new tab</button></div>
+      </div>
+
+      <div id="mode-agent" hidden>
+        <p class="hint">Run Claude Code, Codex or any agent with file access inside this extension's folder and give it this prompt. It writes <code>profile.json</code>; then press Load.</p>
+        <textarea id="prompt-agent" class="prompt" readonly rows="11"></textarea>
+        <div class="row"><button class="btn primary" id="copy-agent">Copy prompt</button><span class="hint" id="copied-agent"></span>
+          <button class="btn" id="load-file">Load profile.json</button></div>
+        <div id="status-file" class="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">3</span>Who to compare with</h2>
+      <div class="grid">
+        <label>People per new tab
+          <select id="count"><option value="1">1</option><option value="2">2</option></select>
+        </label>
+      </div>
+      <p class="hint">Leave everything unchecked for a random pick each tab, or pin the people you want to see first.</p>
+      <div id="people" class="people"></div>
+      <details>
+        <summary>Add more people with your AI</summary>
+        <label class="block">Who? (comma separated)<input id="who" type="text" placeholder="Ada Lovelace, Jensen Huang, Katalin Karikó"></label>
+        <textarea id="prompt-people" class="prompt" readonly rows="8"></textarea>
+        <div class="row"><button class="btn" id="copy-people">Copy prompt</button><span class="hint" id="copied-people"></span></div>
+        <label class="block">Paste the answer here<textarea id="paste-people" rows="6"></textarea></label>
+        <div id="status-people" class="status"></div>
+        <div class="row"><button class="btn" id="add-people">Add people</button></div>
+        <p class="hint">AI-written biographies can contain wrong dates. Hover an event on the timeline to spot-check it.</p>
+      </details>
+    </section>
+
+    <footer>
+      <button class="btn" id="saveSettings">Save settings</button>
+      <span class="hint" id="saved"></span>
+      <span class="spacer"></span>
+      <button class="btn danger" id="reset">Delete my data</button>
+    </footer>
+  </main>
+  <script type="module" src="onboarding.js"></script>
+</body>
+</html>

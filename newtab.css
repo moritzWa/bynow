@@ -1,0 +1,71 @@
+#app { max-width: 1480px; margin: 0 auto; padding: 28px 32px 20px; }
+
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 6px; }
+.stats { display: flex; align-items: baseline; gap: 36px; flex-wrap: wrap; }
+.stat .num { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.stat .num.you { color: var(--you); min-width: 6.2ch; }
+.stat .lbl { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+.actions { display: flex; gap: 8px; }
+.actions .btn { padding: 6px 12px; font-size: 13px; color: var(--muted); }
+
+.progress { height: 6px; background: var(--grid); border-radius: 3px; margin: 14px 0 6px; overflow: hidden; }
+.progress > i { display: block; height: 100%; background: var(--you); border-radius: 3px; }
+.progress-note { color: var(--muted); font-size: 12px; margin-bottom: 18px; }
+
+.panel { margin-top: 14px; }
+.cap { margin: 0 0 2px; }
+.cap .who { font-size: 16px; font-weight: 700; color: var(--them); }
+.cap .tag { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: 6px; }
+.cap .at { color: var(--ink); font-size: 14px; margin-top: 2px; }
+.cap .at b { font-weight: 650; }
+.cap .at .m { color: var(--muted); }
+
+svg.chart { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font-family: inherit; fill: var(--ink); }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.axis { stroke: var(--tick); stroke-width: 1; }
+.tick-lbl { font-size: 11px; font-weight: 600; fill: var(--muted); text-anchor: middle; }
+.tick-lbl-bg { fill: var(--bg); }
+.small { font-size: 11px; fill: var(--muted); }
+.lane-them { stroke: var(--them); }
+.lane-you { stroke: var(--you); }
+.lane { stroke-width: 3; stroke-linecap: round; fill: none; }
+.rest { stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; opacity: 0.75; fill: none; }
+.band-you { stroke: var(--you); stroke-width: 12; opacity: 0.1; stroke-linecap: round; }
+.lead { stroke-width: 1; opacity: 0.45; }
+.dot { fill: var(--bg); stroke-width: 2; }
+.dot.major { stroke-width: 0; }
+.dot.them { stroke: var(--them); } .dot.them.major { fill: var(--them); }
+.dot.you { stroke: var(--you); } .dot.you.major { fill: var(--you); }
+.lbl-them { fill: var(--them) !important; }
+.lbl-you { fill: var(--you) !important; }
+.ttl { font-size: 13px; }
+.ttl.major { font-weight: 650; }
+.sub { font-size: 11px; fill: var(--muted); }
+.same { stroke: var(--you); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.55; }
+.now-ring { fill: var(--bg); stroke-width: 2.5; }
+.pill { fill: var(--you); }
+.pill-t { fill: var(--accent-ink) !important; font-size: 11px; font-weight: 700; text-anchor: middle; }
+.end-lbl { font-size: 11px; font-weight: 600; }
+.hit { fill: transparent; cursor: pointer; }
+g.ev:hover .dot, g.ev:focus .dot { stroke-width: 3; }
+g.ev:focus { outline: none; }
+
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; color: var(--muted); font-size: 12px; }
+
+.empty { max-width: 560px; margin: 18vh auto 0; text-align: center; }
+.empty h1 { font-size: 28px; letter-spacing: -0.02em; margin: 0 0 10px; }
+.empty p { color: var(--muted); margin: 0 0 22px; font-size: 15px; }
+
+#tip {
+  position: fixed; z-index: 10; max-width: 300px; pointer-events: none;
+  background: var(--card); color: var(--ink); border: 1px solid var(--tick); border-radius: 12px;
+  padding: 10px 12px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14); font-size: 13px;
+}
+#tip[hidden] { display: none; }
+#tip .t-who { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+#tip .t-who.them { color: var(--them); } #tip .t-who.you { color: var(--you); }
+#tip .t-title { font-weight: 650; font-size: 14px; margin: 2px 0; }
+#tip .t-note { color: var(--muted); }
+#tip .t-date { color: var(--muted); font-size: 12px; margin-top: 4px; }
+#tip .t-cmp { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--grid); font-weight: 600; color: var(--you); }

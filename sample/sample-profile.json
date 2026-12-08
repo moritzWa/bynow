@@ -1,0 +1,56 @@
+{
+  "name": "Alex",
+  "birthdate": "1998-12-01",
+  "sex": null,
+  "estDeathAge": null,
+  "events": [
+    {
+      "date": "2017-09",
+      "title": "Starts university",
+      "note": "",
+      "major": false
+    },
+    {
+      "date": "2019-06",
+      "title": "First internship",
+      "note": "",
+      "major": false
+    },
+    {
+      "date": "2020-04",
+      "title": "Co-founds Acme",
+      "note": "First startup",
+      "major": true
+    },
+    {
+      "date": "2021-06",
+      "title": "Graduates",
+      "note": "",
+      "major": false
+    },
+    {
+      "date": "2022-12",
+      "title": "Moves to San Francisco",
+      "note": "",
+      "major": false
+    },
+    {
+      "date": "2023-10",
+      "title": "Leaves operating role",
+      "note": "",
+      "major": false
+    },
+    {
+      "date": "2024-09",
+      "title": "Co-founds Beta Labs",
+      "note": "",
+      "major": true
+    },
+    {
+      "date": "2026-05",
+      "title": "Joins Gamma as founding engineer",
+      "note": "",
+      "major": true
+    }
+  ]
+}

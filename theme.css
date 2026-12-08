@@ -1,0 +1,37 @@
+:root {
+  --bg: #f9f8f5;
+  --ink: #152532;
+  --muted: #65717a;
+  --grid: #e3e5e3;
+  --tick: #ccd1d1;
+  --card: #ffffff;
+  --them: #285a82;
+  --you: #b05235;
+  --accent-ink: #ffffff;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171a;
+    --ink: #eceae4;
+    --muted: #8d98a1;
+    --grid: #262b30;
+    --tick: #3a4148;
+    --card: #1d2227;
+    --them: #6fa8d8;
+    --you: #e8825f;
+    --accent-ink: #14171a;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font: 14px/1.45 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+button { font: inherit; }
+.btn {
+  appearance: none; border: 1px solid var(--tick); background: var(--card); color: var(--ink);
+  padding: 8px 14px; border-radius: 10px; cursor: pointer;
+}
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--you); border-color: var(--you); color: var(--accent-ink); font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.08); }
