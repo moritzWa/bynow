@@ -28,6 +28,12 @@ test("ageAt", () => {
 });
 
 test("life expectancy is above current age and sane", () => {
+  // Published SSA 2023 remaining-years values at exact ages 28 and 57.
+  assert.equal(estDeathAge(28, "male"), 28 + 49.32);
+  assert.equal(estDeathAge(28, "female"), 28 + 54);
+  assert.equal(estDeathAge(28, null), 28 + (49.32 + 54) / 2);
+  assert.equal(estDeathAge(57, "male"), 57 + 24.12);
+  assert.ok(Math.abs(estDeathAge(28.5, "male") - (estDeathAge(28, "male") + estDeathAge(29, "male")) / 2) < 1e-10);
   const a = estDeathAge(28, "male");
   assert.ok(a > 74 && a < 80, a);
   assert.ok(estDeathAge(28, "female") > a);

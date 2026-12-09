@@ -5,7 +5,7 @@ A Chrome new-tab extension. Your timeline and up to three other lives share one 
 ![new tab](docs/newtab.png)
 
 - Hover any dot for the event, its date and how it compares with your age ("You reach this age in 3.4 years").
-- Death markers: actual for people who died, a statistical estimate (US-style life table, by current age and sex) for everyone alive, including you. You can override your own age at death.
+- Hover or focus a living person's endpoint to see the calculation: current age + average remaining years for that age and sex. ByNow uses the [SSA 2023 period life table](https://www.ssa.gov/oact/STATS/table4c6.html) from the 2026 Trustees Report, interpolating between birthdays. If sex is unspecified, it averages the two tables. These are population averages under 2023 mortality rates. A chosen endpoint in your profile overrides the estimate; deceased people show their actual endpoint.
 - Separate from the older `age-motivation` extension.
 
 ## Install (unpacked)

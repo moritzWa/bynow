@@ -132,10 +132,12 @@ function lane({ person, who, y, dir, x, levels, W, now, user }) {
   // death marker + text in the gap next to the axis
   const dx = x(endAge);
   const gapY = y - dir * 17 + 4;
-  const endTxt = person.deceased ? "died at " + Math.floor(endAge) : "est. death " + Math.round(endAge);
+  const endTxt = person.deceased ? "died at " + Math.floor(endAge) : person.endType === "override" ? "chosen age " + Math.round(endAge) : "life expectancy ≈ " + Math.round(endAge);
+  const table = person.sex || "mean of male and female (sex unspecified)";
   const deathTip = tipId(person.deceased
-    ? { who, name: person.name, title: "Died at " + formatAge(endAge), note: "", date: formatDate(person.died.slice(0, 7)) }
-    : { who, name: person.name, title: "Estimated death at " + Math.round(endAge), note: "A statistical average for someone of this age, not a prediction.", date: "" });
+    ? { who, name: person.name, title: "Died at " + formatAge(endAge), date: formatDate(person.died) }
+    : person.endType === "override" ? { who, name: person.name, title: endTxt, note: "Set in your profile, not calculated from a life table." }
+    : { who, name: person.name, title: endTxt, note: person.currentAge.toFixed(1) + " years old + " + (endAge - person.currentAge).toFixed(1) + " average years remaining.", date: "SSA 2023 period life table · " + table + (person.currentAge > 119 ? " · last available age: 119" : "") });
   s += `<g class="ev" tabindex="0" data-tip="${deathTip}"><line class="${cls}" stroke-width="2.5" x1="${dx}" x2="${dx}" y1="${y - 8}" y2="${y + 8}"/>`;
   s += `<text class="end-lbl lbl-${who}" x="${dx}" y="${gapY}" text-anchor="${dx > W - 70 ? "end" : "middle"}">${endTxt}</text><circle class="hit" cx="${dx}" cy="${y}" r="12"/></g>`;
 
