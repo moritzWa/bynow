@@ -1,4 +1,5 @@
 import { shortLabels } from "./data/short-labels.js";
+import { countSetting, visibleCount } from "./lib/layout.js";
 import {
   parseDate, ageAt, formatDate, formatAge, normalizePerson, placeLabels, parseProfile,
 } from "./lib/core.js";
@@ -41,7 +42,7 @@ async function load() {
   }
   if (!profile && new URLSearchParams(location.search).has("demo")) profile = await fetchProfile("sample/sample-profile.json");
   const settings = stored.settings || {};
-  return { profile, settings: { pinned: [], ...settings, count: settings.layoutVersion === 2 ? settings.count : settings.count === 1 ? 1 : 3 } };
+  return { profile, settings: { pinned: [], ...settings, count: countSetting(settings) } };
 }
 async function fetchProfile(url) {
   try {
@@ -59,7 +60,9 @@ function build({ profile, settings }, now = new Date()) {
   return { user, pool, settings };
 }
 
-async function shuffle() {
+function capacity() { return visibleCount(state.settings.count, window.innerHeight); }
+
+async function shuffle(extend = false) {
   await navigator.locks.request('bynow-rotation', async () => {
     const { rotation = {} } = await getAll(['rotation']);
     const byId = new Map(state.pool.map(p => [p.id,p]));
@@ -67,8 +70,10 @@ async function shuffle() {
     const ids = [...new Set(shortlist.length ? shortlist : byId.keys())].sort();
     const signature = JSON.stringify(ids);
     let queue = rotation.signature === signature ? rotation.queue : [];
-    const drawn = [];
-    while (drawn.length < Math.min(state.settings.count, ids.length)) {
+    const drawn = extend ? picks.map(p => p.id) : [];
+    const target = Math.min(capacity(), ids.length);
+    if (extend && drawn.length >= target) return;
+    while (drawn.length < target) {
       if (!queue.length) {
         queue = [...ids];
         for (let i = queue.length - 1; i > 0; i--) {
@@ -78,7 +83,8 @@ async function shuffle() {
         const rank = id => drawn.includes(id) ? 2 : Number((rotation.last || []).includes(id));
         queue.sort((a,b) => rank(a)-rank(b));
       }
-      drawn.push(queue.shift());
+      const id = queue.shift();
+      if (!drawn.includes(id)) drawn.push(id);
     }
     await setAll({ rotation: { signature, queue, last: drawn } });
     picks = drawn.map(id => byId.get(id));
@@ -86,7 +92,7 @@ async function shuffle() {
 }
 
 function chart(user, width) {
-  const people = [user, ...picks];
+  const people = [user, ...picks.slice(0, capacity())];
   const limit = Math.ceil(Math.max(80, ...people.map(p => p.deathAge)) / 10) * 10;
   const gutter = Math.min(185, Math.round(width * .15));
   const x = a => gutter + a / limit * (width - gutter - MR);
@@ -252,5 +258,8 @@ app.addEventListener("focusout", () => { tipEl.hidden = true; });
   await shuffle();
   render();
   let t;
-  window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(render, 120); });
+  window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(async () => {
+    if (capacity() > picks.length) await shuffle(true);
+    render();
+  }, 120); });
 })();

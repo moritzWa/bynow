@@ -1,6 +1,7 @@
 import { parseProfile, parsePeople, extractJson } from "./lib/core.js";
 import { chatPrompt, agentPrompt, peoplePrompt } from "./lib/prompts.js";
 import { PEOPLE } from "./data/people.js";
+import { countSetting } from "./lib/layout.js";
 import { getAll, setAll, clearAll } from "./lib/storage.js";
 
 const $ = (id) => document.getElementById(id);
@@ -100,7 +101,7 @@ function saveSettings(e) {
     return;
   }
   selectionSummary();
-  const update = { count: Number($("count").value), layoutVersion: 2,
+  const update = { count: $("count").value === 'auto' ? 'auto' : Number($("count").value), layoutVersion: 3,
     pinned: checked.length === boxes.length ? [] : checked.map(i => i.value) };
   stored.settings = { ...stored.settings, ...update };
   queue(async () => {
@@ -135,9 +136,9 @@ async function addPeople() {
 async function init() {
   stored = await getAll(["profile", "settings", "profileDraft"]);
   const old = stored.settings || {};
-  const count = old.count === 1 ? 1 : old.layoutVersion === 2 && old.count === 2 ? 2 : 3;
-  if (old.layoutVersion !== 2) {
-    stored.settings = { ...old, count, pinned: old.pinned || [], layoutVersion: 2 };
+  const count = countSetting(old);
+  if (old.layoutVersion !== 3) {
+    stored.settings = { ...old, count, pinned: old.pinned || [], layoutVersion: 3 };
     await setAll({ settings: stored.settings });
   }
   $("count").value = String(count); displayProfile();

@@ -168,5 +168,5 @@ test("default pool includes the complete original roster and ByNow additions exa
   const names = new Set(PEOPLE.map(p => p.name));
   assert.equal(names.size, PEOPLE.length);
   assert.equal(new Set(PEOPLE.map(p => p.id)).size, PEOPLE.length);
-  for (const name of [...original, "Brendan Foody", "Jensen Huang", "Peter Thiel", "Warren Buffett"]) assert.ok(names.has(name), name);
+  for (const name of [...original, "Brendan Foody", "Jensen Huang", "Peter Thiel", "Warren Buffett", "Scott Wu"]) assert.ok(names.has(name), name);
 });

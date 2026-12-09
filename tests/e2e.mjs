@@ -1,5 +1,5 @@
 // Loads the real unpacked extension in Chromium, runs onboarding with a pasted AI answer,
-// then checks the new tab. Playwright is borrowed from another checkout: set PW to override.
+// then checks the new tab. Set PW to a package.json path to use an external Playwright install.
 // Usage: node tests/e2e.mjs [outDir]
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -12,10 +12,10 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
 const fixture = fs.mkdtempSync(path.join(os.tmpdir(), "bynow-e2e-"));
 const ext = path.join(fixture, "extension");
-fs.cpSync(root, ext, { recursive:true, filter:p => !['.git','docs','tests','profile.json','local-omissions.json'].includes(path.basename(p)) });
+fs.cpSync(root, ext, { recursive:true, filter:p => !['.git','docs','tests','node_modules','profile.json','local-omissions.json'].includes(path.basename(p)) });
 const out = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), "meanwhile-"));
 fs.mkdirSync(out, { recursive: true });
-const require = createRequire(process.env.PW || "/Users/m/Code/arca-website/package.json");
+const require = createRequire(process.env.PW || import.meta.url);
 const { chromium } = require("playwright");
 
 const reply = "Sure! Here is your timeline:\n```json\n" + JSON.stringify({
@@ -62,7 +62,7 @@ try {
   await ob.waitForFunction(async () => (await chrome.storage.local.get('profile')).profile?.events.length === 6);
   const nt = await ctx.newPage(); await nt.goto('chrome://newtab');
   await nt.waitForSelector('.person-row');
-  if (await nt.locator('.person-row.them').count() !== 3 || await nt.locator('.person-row.you').count() !== 1 || await nt.locator('.ruler').count() !== 1) fail('Expected one scale, one personal row and three comparisons');
+  if (await nt.locator('.person-row.them').count() !== 4 || await nt.locator('.person-row.you').count() !== 1 || await nt.locator('.ruler').count() !== 1) fail('Expected one scale, one personal row and four comparisons at 900px');
   if (await nt.locator('text.sub, .mast, .cap').count()) fail('Secondary copy still visible');
   const age = await nt.textContent('#age');
   await nt.waitForFunction(old => document.querySelector('#age').textContent !== old,age,{timeout:1000});
@@ -71,9 +71,16 @@ try {
   await nt.locator('.person-row.them text.ttl').first().hover();
   await nt.waitForSelector('#tip:not([hidden])');
   if (!(await nt.textContent('#tip')).includes('age')) fail('Missing age in detail');
-  await nt.setViewportSize({width:1280,height:720});
-  await nt.waitForTimeout(200);
-  if ((await nt.locator('.chart').boundingBox()).height + (await nt.locator('.chart').boundingBox()).y > 720) fail('Chart exceeds laptop viewport');
+  let previous = await nt.locator('.person-row.them .row-name').allTextContents();
+  for (const [height,count] of [[1080,5],[800,3],[600,2],[1080,5]]) {
+    await nt.setViewportSize({width:1280,height});
+    await nt.waitForFunction(n => document.querySelectorAll('.person-row.them').length === n,count);
+    const names = await nt.locator('.person-row.them .row-name').allTextContents();
+    if (new Set(names).size !== count || previous.slice(0,Math.min(count,previous.length)).some((name,i) => name !== names[i])) fail('Resize replaced visible people');
+    const box = await nt.locator('.chart').boundingBox();
+    if (box.height + box.y > height) fail('Chart exceeds viewport at '+height);
+    previous = names;
+  }
   await ob.selectOption('#count','1');
   await ob.waitForFunction(async () => (await chrome.storage.local.get('settings')).settings?.count === 1);
   const seen = new Set();

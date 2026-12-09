@@ -9,6 +9,8 @@ export const PEOPLE = [
   // Forbes' public profile data gives birthDate 1049241600000 (2003-04-02 UTC).
   // https://www.forbes.com/forbesapi/person/brendan-foody
   { id: "brendan-foody", name: "Brendan Foody", born: "2003-04-02", sex: "male", tagline: "Mercor", events: [
+    { date: "2020-06", title: "Places eighth in policy debate at NSDA Nationals", major: true, note: "With Bellarmine teammate Avi Upadhyayula.", source: "https://thevalleycatholic.org/bellarmine-speech-and-debate-team-concludes-season-impressive-national-tournament-results" },
+    { date: "2021", title: "Places seventh in domestic extemporaneous speaking at California states", major: false, note: "Individual result in the National Extemp division.", source: "https://chssa.org/wp-content/uploads/2023/08/2021-Results-Packet.pdf" },
     e("2023-01", "Co-founds Mercor", true),
     e("2023", "Leaves Georgetown to build Mercor"),
     e("2024", "Receives a Thiel Fellowship"),
@@ -18,6 +20,7 @@ export const PEOPLE = [
   ] },
   // https://www.nvidia.com/en-us/about-nvidia/corporate-timeline/
   { id: "jensen-huang", name: "Jensen Huang", born: "1963-02-17", sex: "male", tagline: "NVIDIA", events: [
+    { date: "1984", title: "Earns an electrical engineering degree at Oregon State", major: false, source: "https://engineering.oregonstate.edu/alumni-partners/oregon-stater-awards/searchable-awards-database/jen-hsun-huang-academy" },
     e("1993-04-05", "Co-founds NVIDIA", true),
     e("1999-01", "Takes NVIDIA public"),
     e("1999-08", "Introduces the GeForce 256", true),
@@ -171,5 +174,16 @@ export const PEOPLE = [
       e("1933-10", "Settles in Princeton"),
     ],
   },
+  // Forbes lists birthDate 876182400000 (1997-10-07 UTC).
+  // https://www.forbes.com/forbesapi/person/scott-wu
+  { id: "scott-wu", name: "Scott Wu", born: "1997-10-07", sex: "male", tagline: "Cognition, Lunchclub", events: [
+    { date: "2011", title: "Wins the MATHCOUNTS national championship", major: true, note: "Individual champion for Louisiana.", source: "https://www.mathcounts.org/sites/default/files/MATHCOUNTS%20Champions%201984-Present.pdf" },
+    { date: "2012-09", title: "Wins his first IOI gold medal", major: true, note: "22nd of 310 at the International Olympiad in Informatics.", source: "https://stats.ioinformatics.org/people/2686" },
+    { date: "2013-07", title: "Wins a second IOI gold medal", major: false, note: "Fifth of 299 contestants.", source: "https://stats.ioinformatics.org/people/2686" },
+    { date: "2014-07", title: "Places first at IOI with a perfect score", major: true, note: "600 out of 600 points, first of 311 contestants, and his third consecutive gold medal.", source: "https://stats.ioinformatics.org/results/2014" },
+    { date: "2017", title: "Co-founds Lunchclub", major: true, source: "https://tracxn.com/d/companies/lunchclub/__GaTVLWXOfKtGRclqDvdBE0Pwe5UmgF1PJOIt77LqGB8" },
+    { date: "2023", title: "Co-founds Cognition", major: true, source: "https://www.davidsenra.com/episode/scott-wu" },
+    { date: "2024-03-12", title: "Introduces Devin", major: true, source: "https://cognition.com/blog/introducing-devin" },
+  ] },
   ...ORIGINAL_ADDITIONS,
 ];

@@ -1,5 +1,14 @@
 // Chart copy only. The full milestone title remains available on hover and focus.
 export const shortLabels = new Map([
+  ["Places eighth in policy debate at NSDA Nationals","8th in US policy debate"],
+  ["Places seventh in domestic extemporaneous speaking at California states","7th in California extemp"],
+  ["Earns an electrical engineering degree at Oregon State","Oregon State EE degree"],
+  ["Clerks for Judge Edith Jones","Fifth Circuit clerk"],
+  ["Joins Sullivan & Cromwell as an associate","Joins Sullivan & Cromwell"],
+  ["Wins the MATHCOUNTS national championship","MATHCOUNTS champion"],
+  ["Wins his first IOI gold medal","First IOI gold"],
+  ["Wins a second IOI gold medal","Second IOI gold"],
+  ["Places first at IOI with a perfect score","IOI: 1st, perfect score"],
   ["Leaves Georgetown to build Mercor","Leaves Georgetown"],
   ["Receives a Thiel Fellowship","Thiel Fellow"],
   ["Mercor raises a $30M Series A","$30M Series A"],
