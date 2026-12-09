@@ -52,6 +52,18 @@ test("built-in people all normalize, have sorted events and a sane death age", (
   }
 });
 
+test("every built-in timeline has a sourced early milestone before a later achievement", () => {
+  for (const person of PEOPLE) {
+    const early = person.events.filter(e => e.early);
+    assert.ok(early.length, person.name + " has no early milestone");
+    for (const e of early) {
+      assert.ok(["http:", "https:"].includes(new URL(e.source).protocol), person.name);
+      assert.ok(person.events.some(later => parseDate(later.date).date > parseDate(e.date).date), person.name + ": " + e.title);
+      assert.equal(person.events.filter(other => other.date === e.date && other.title === e.title).length, 1, person.name);
+    }
+  }
+});
+
 test("known ages", () => {
   const jobs = normalizePerson(PEOPLE.find((p) => p.id === "steve-jobs"), NOW);
   const apple = jobs.events.find((x) => x.title === "Co-founds Apple");

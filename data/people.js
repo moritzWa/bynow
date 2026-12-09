@@ -9,7 +9,7 @@ export const PEOPLE = [
   // Forbes' public profile data gives birthDate 1049241600000 (2003-04-02 UTC).
   // https://www.forbes.com/forbesapi/person/brendan-foody
   { id: "brendan-foody", name: "Brendan Foody", born: "2003-04-02", sex: "male", tagline: "Mercor", events: [
-    { date: "2020-06", title: "Places eighth in policy debate at NSDA Nationals", major: true, note: "With Bellarmine teammate Avi Upadhyayula.", source: "https://thevalleycatholic.org/bellarmine-speech-and-debate-team-concludes-season-impressive-national-tournament-results" },
+    {"date":"2020-06","title":"Places eighth in policy debate at NSDA Nationals","major":true,"note":"With Bellarmine teammate Avi Upadhyayula.","source":"https://www.speechanddebate.org/wp-content/uploads/2020-HS-Nationals-Results-Packet.pdf","early":true},
     { date: "2021", title: "Places seventh in domestic extemporaneous speaking at California states", major: false, note: "Individual result in the National Extemp division.", source: "https://chssa.org/wp-content/uploads/2023/08/2021-Results-Packet.pdf" },
     e("2023-01", "Co-founds Mercor", true),
     e("2023", "Leaves Georgetown to build Mercor"),
@@ -20,7 +20,7 @@ export const PEOPLE = [
   ] },
   // https://www.nvidia.com/en-us/about-nvidia/corporate-timeline/
   { id: "jensen-huang", name: "Jensen Huang", born: "1963-02-17", sex: "male", tagline: "NVIDIA", events: [
-    { date: "1984", title: "Earns an electrical engineering degree at Oregon State", major: false, source: "https://engineering.oregonstate.edu/alumni-partners/oregon-stater-awards/searchable-awards-database/jen-hsun-huang-academy" },
+    {"date":"1984","title":"Earns an electrical engineering degree at Oregon State","major":false,"source":"https://engineering.oregonstate.edu/alumni-partners/oregon-stater-awards/searchable-awards-database/jen-hsun-huang-academy","early":true},
     e("1993-04-05", "Co-founds NVIDIA", true),
     e("1999-01", "Takes NVIDIA public"),
     e("1999-08", "Introduces the GeForce 256", true),
@@ -32,7 +32,7 @@ export const PEOPLE = [
     id: "peter-thiel", name: "Peter Thiel", born: "1967-10-11", sex: "male", tagline: "PayPal, Palantir, Founders Fund",
     events: [
       e("1985-09", "Starts at Stanford"),
-      e("1987", "Co-founds The Stanford Review", true, "Student newspaper"),
+    {"date":"1987","title":"Co-founds The Stanford Review","major":true,"note":"Student newspaper","source":"https://fortune.com/2023/08/24/peter-thiel-student-newspaper-stanford-review/","early":true},
       e("1992-06", "Stanford law degree", false, "Then clerk, lawyer, derivatives trader"),
       e("1996-09", "Starts Thiel Capital Management", true),
       e("1998-12", "Co-founds Confinity / PayPal", true),
@@ -50,7 +50,7 @@ export const PEOPLE = [
   {
     id: "steve-jobs", name: "Steve Jobs", born: "1955-02-24", died: "2011-10-05", sex: "male", tagline: "Apple, NeXT, Pixar",
     events: [
-      e("1972", "Drops out of Reed College"),
+    {"date":"1972","title":"Drops out of Reed College","major":false,"note":"","source":"https://www.reed.edu/about/steve-jobs.html","early":true},
       e("1976-04", "Co-founds Apple", true),
       e("1977-04", "Apple II launches"),
       e("1980-12", "Apple goes public", true),
@@ -68,6 +68,7 @@ export const PEOPLE = [
   {
     id: "elon-musk", name: "Elon Musk", born: "1971-06-28", sex: "male", tagline: "PayPal, SpaceX, Tesla",
     events: [
+    {"date":"1984","title":"Publishes Blastar code","source":"https://www.vice.com/en/article/play-the-video-game-elon-musk-coded-when-he-was-12/","note":"PC and Office Technology printed the source code for his space game.","major":false,"early":true},
       e("1995", "Co-founds Zip2", true),
       e("1999-02", "Zip2 sold to Compaq for $307M"),
       e("1999-03", "Founds X.com", true, "Became PayPal"),
@@ -85,6 +86,7 @@ export const PEOPLE = [
   {
     id: "jeff-bezos", name: "Jeff Bezos", born: "1964-01-12", sex: "male", tagline: "Amazon, AWS, Blue Origin",
     events: [
+    {"date":"1982","title":"Wins Silver Knight","source":"https://www.miamiherald.com/news/local/education/article211125944.html","note":"Won the Miami Herald’s science award as a student at Miami Palmetto Senior High.","major":false,"early":true},
       e("1986-05", "Graduates from Princeton"),
       e("1994-07", "Founds Amazon", true),
       e("1995-07", "Amazon.com goes live"),
@@ -99,7 +101,7 @@ export const PEOPLE = [
   {
     id: "bill-gates", name: "Bill Gates", born: "1955-10-28", sex: "male", tagline: "Microsoft, Gates Foundation",
     events: [
-      e("1973-09", "Enters Harvard"),
+    {"date":"1973-09","title":"Enters Harvard","major":false,"note":"","source":"https://www.thecrimson.com/article/2025/6/7/bill-gates-reunion-1975/","early":true},
       e("1975-04", "Co-founds Microsoft", true, "Leaves Harvard"),
       e("1980-11", "Signs the IBM PC contract", true),
       e("1985-11", "Windows 1.0 ships"),
@@ -114,7 +116,7 @@ export const PEOPLE = [
   {
     id: "warren-buffett", name: "Warren Buffett", born: "1930-08-30", sex: "male", tagline: "Berkshire Hathaway",
     events: [
-      e("1942-03", "Buys his first stock", false, "At age 11"),
+    {"date":"1942-03","title":"Buys his first stock","major":false,"note":"At age 11","source":"https://www.berkshirehathaway.com/letters/2018ltr.pdf","early":true},
       e("1950-09", "Starts at Columbia Business School", false, "Studies under Benjamin Graham"),
       e("1956-05", "Starts Buffett Partnership", true),
       e("1965-05", "Takes control of Berkshire Hathaway", true),
@@ -126,6 +128,7 @@ export const PEOPLE = [
   {
     id: "sam-altman", name: "Sam Altman", born: "1985-04-22", sex: "male", tagline: "Loopt, Y Combinator, OpenAI",
     events: [
+    {"date":"2003","title":"Starts at Stanford","source":"https://www.biography.com/business-leaders/a65810455/sam-altman","note":"Studied computer science before starting Loopt.","major":false,"early":true},
       e("2005-06", "Drops out of Stanford, founds Loopt", true),
       e("2012-03", "Loopt sold to Green Dot for $43M"),
       e("2014-02", "Becomes president of Y Combinator", true),
@@ -138,6 +141,7 @@ export const PEOPLE = [
   {
     id: "mark-zuckerberg", name: "Mark Zuckerberg", born: "1984-05-14", sex: "male", tagline: "Facebook, Meta",
     events: [
+    {"date":"2003","title":"Launches Facemash","source":"https://www.thecrimson.com/article/2003/11/4/hot-or-not-website-briefly-judges/","note":"His short-lived site let Harvard students rate classmates’ ID photos.","major":false,"early":true},
       e("2004-02", "Launches Facebook", true),
       e("2006-09", "Opens Facebook to everyone"),
       e("2008-03", "Youngest self-made billionaire"),
@@ -150,7 +154,7 @@ export const PEOPLE = [
   {
     id: "marie-curie", name: "Marie Curie", born: "1867-11-07", died: "1934-07-04", sex: "female", tagline: "Radioactivity, two Nobel Prizes",
     events: [
-      e("1891-11", "Starts at the Sorbonne in Paris"),
+    {"date":"1891-11","title":"Starts at the Sorbonne in Paris","major":false,"note":"","source":"https://musee.curie.fr/decouvrir/la-famille-curie/pierre-et-marie-curie-chronologie","early":true},
       e("1895-07", "Marries Pierre Curie"),
       e("1898-07", "Discovers polonium", true),
       e("1898-12", "Discovers radium", true),
@@ -164,7 +168,7 @@ export const PEOPLE = [
   {
     id: "albert-einstein", name: "Albert Einstein", born: "1879-03-14", died: "1955-04-18", sex: "male", tagline: "Relativity, quantum theory",
     events: [
-      e("1896-10", "Enrols at ETH Zurich"),
+    {"date":"1896-10","title":"Enrols at ETH Zurich","major":false,"note":"","source":"https://ethz.ch/en/news-and-events/eth-news/news/2021/07/from-mediocre-student-to-nobel-prize-winner.html","early":true},
       e("1902-06", "Starts at the Swiss patent office"),
       e("1905-06", "Annus mirabilis: relativity, photoelectric effect", true),
       e("1909-10", "First professorship, at Zurich"),
@@ -177,7 +181,7 @@ export const PEOPLE = [
   // Forbes lists birthDate 876182400000 (1997-10-07 UTC).
   // https://www.forbes.com/forbesapi/person/scott-wu
   { id: "scott-wu", name: "Scott Wu", born: "1997-10-07", sex: "male", tagline: "Cognition, Lunchclub", events: [
-    { date: "2011", title: "Wins the MATHCOUNTS national championship", major: true, note: "Individual champion for Louisiana.", source: "https://www.mathcounts.org/sites/default/files/MATHCOUNTS%20Champions%201984-Present.pdf" },
+    {"date":"2011","title":"Wins the MATHCOUNTS national championship","major":true,"note":"Individual champion for Louisiana.","source":"https://www.mathcounts.org/sites/default/files/u49/ListChampions1984-2018.pdf","early":true},
     { date: "2012-09", title: "Wins his first IOI gold medal", major: true, note: "22nd of 310 at the International Olympiad in Informatics.", source: "https://stats.ioinformatics.org/people/2686" },
     { date: "2013-07", title: "Wins a second IOI gold medal", major: false, note: "Fifth of 299 contestants.", source: "https://stats.ioinformatics.org/people/2686" },
     { date: "2014-07", title: "Places first at IOI with a perfect score", major: true, note: "600 out of 600 points, first of 311 contestants, and his third consecutive gold medal.", source: "https://stats.ioinformatics.org/results/2014" },
