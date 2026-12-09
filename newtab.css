@@ -27,7 +27,7 @@ svg text { font-family: inherit; fill: var(--ink); }
 .milestone.supporting { opacity: .76; }
 .milestone.minor { opacity: .62; }
 .milestone:hover, .milestone:focus, .milestone.featured { opacity: 1; }
-.ttl { font-size: 13px; }
+.ttl { font-size: 13px; paint-order: stroke fill; stroke: white; stroke-width: 3px; stroke-linejoin: round; }
 .ttl.major { font-weight: 500; }
 .same { stroke: var(--you); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.55; }
 .now-ring { fill: var(--bg); stroke-width: 2.5; }

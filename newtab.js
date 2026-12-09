@@ -1,3 +1,4 @@
+import { shortLabels } from "./data/short-labels.js";
 import {
   parseDate, ageAt, formatDate, formatAge, normalizePerson, placeLabels, parseProfile,
 } from "./lib/core.js";
@@ -148,7 +149,7 @@ function lane({ person, who, y, dir, x, levels, W, now, user }) {
     !best || Math.abs(e.age - user.currentAge) < Math.abs(best.age - user.currentAge) ? e : best, null);
   const items = person.events.map((e, i) => ({
     key: i, x: x(e.age), priority: e === featured ? 0 : e.major ? 1 : 2,
-    w: textWidth(e.title, e.major),
+    w: textWidth(shortLabels.get(e.title) ?? e.title, e.major),
   }));
   const placed = placeLabels(items, { levels, minX: x(0), maxX: W - 6 });
   person.events.forEach((e, i) => {
@@ -159,8 +160,8 @@ function lane({ person, who, y, dir, x, levels, W, now, user }) {
       const anchor = pl.anchor, tx = ex + (anchor === "start" ? 5 : -5);
       {
         const bottom = y - 12 - pl.level * LH;
-        g += `<line class="lead ${cls}" x1="${ex}" x2="${ex}" y1="${y - 6}" y2="${bottom - 6}"/>`;
-        g += `<text class="ttl${e.major ? " major" : ""}" x="${tx}" y="${bottom - 1}" text-anchor="${anchor}">${esc(e.title)}</text>`;
+        g += `<path class="lead ${cls}" fill="none" d="M${ex} ${y - 6} V${bottom + 2} H${tx + (anchor === "start" ? 1 : -1) * items[i].w}"/>`;
+        g += `<text class="ttl${e.major ? " major" : ""}" x="${tx}" y="${bottom - 1}" text-anchor="${anchor}">${esc(shortLabels.get(e.title) ?? e.title)}</text>`;
       }
     }
     g += `<circle class="dot ${who}${e.major ? " major" : ""}" cx="${ex}" cy="${y}" r="${e.major ? 5.5 : 4}"/><circle class="hit" cx="${ex}" cy="${y}" r="11"/></g>`;
