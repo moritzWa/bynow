@@ -1,11 +1,13 @@
-#app { max-width: 1480px; margin: 0 auto; padding: 28px 32px 20px; }
+#app { max-width: 1480px; margin: 0 auto; padding: 28px 32px 54px; }
 
 .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 6px; }
-.stats { display: flex; align-items: baseline; gap: 36px; flex-wrap: wrap; }
+.stats { width:100%; justify-content:space-between; display: flex; align-items: baseline; gap: 36px; flex-wrap: wrap; }
 .stat .num { font-size:clamp(26px,3vw,40px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.05; font-variant-numeric: tabular-nums; }
 .stat .num.you { color: var(--you); min-width: 6.2ch; }
 .stat .lbl { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
-.actions { display: flex; gap: 8px; }
+.stat:last-child { text-align:right; }
+.actions { position:fixed; right:20px; bottom:12px; display:flex; gap:2px; background:var(--bg); }
+.actions svg { display:block; width:15px; height:15px; }
 
 svg.chart { display: block; width: 100%; height: auto; overflow: visible; }
 svg text { font-family: inherit; fill: var(--ink); }
@@ -55,10 +57,10 @@ g.ev:focus { outline: 1px dotted var(--muted); }
 #tip .t-cmp { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--grid); font-weight: 450; color: var(--you); }
 
 .head { align-items:center; padding:10px 0 28px; }
-.actions button { background:transparent; border:0; color:var(--muted); font-size:20px; width:34px; height:34px; cursor:pointer; }
+.actions button { background:transparent; border:0; color:var(--muted); display:grid; place-items:center; padding:0; width:32px; height:32px; cursor:pointer; }
 .actions button:hover, .actions button:focus-visible { color:var(--you); }
 .row-name { font-size:16px; font-weight:500; }
 .chart-scroll { overflow-x:auto; }
 svg.chart { min-width:860px; }
 .grid { opacity:.68; }
-@media(max-width:650px){ #app{padding:18px 14px} .stats{gap:16px} }
+@media(max-width:650px){ #app{padding:18px 14px 54px} .stats{gap:16px} }

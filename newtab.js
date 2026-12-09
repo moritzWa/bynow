@@ -195,8 +195,9 @@ function render() {
   app.innerHTML = `<header class="head"><div class="stats">
     <div class="stat"><div class="num you" id="age">${user.currentAge.toFixed(10)}</div><div class="lbl">Your age</div></div>
     <div class="stat"><div class="num">${weeks.toLocaleString()}</div><div class="lbl">Weeks left, est.</div></div>
-  </div><nav class="actions"><button id="shuffle" aria-label="New comparison" title="New comparison">↻</button><button id="setup" aria-label="Setup" title="Setup">⚙</button></nav></header>
-  <div class="chart-scroll">${chart(user,W)}</div>`;
+  </div></header>
+  <div class="chart-scroll">${chart(user,W)}</div>
+  <nav class="actions" aria-label="Timeline controls"><button id="shuffle" aria-label="New comparison" title="New comparison"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8.2 8.2 0 1 0-.6 6M20 4v6h-6"/></svg></button><button id="setup" aria-label="Setup" title="Setup"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 3-.6 2.2-2 .9-2.1-.6-2 3.4L5 10.5v2.9l-1.7 1.7 2 3.4 2.2-.6 2 .9.5 2.2h4l.6-2.2 2-.9 2.1.6 2-3.4-1.7-1.7v-2.9l1.7-1.6-2-3.4-2.2.6-2-.9L14 3z"/><circle cx="12" cy="12" r="3"/></svg></button></nav>`;
   document.getElementById("shuffle").onclick = async () => { await shuffle(); render(); };
   startAgeTicker(user);
   document.getElementById("setup").onclick = () => openSetup();
