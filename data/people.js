@@ -88,6 +88,7 @@ export const PEOPLE = [
     events: [
     {"date":"1982","title":"Wins Silver Knight","source":"https://www.miamiherald.com/news/local/education/article211125944.html","note":"Won the Miami Herald’s science award as a student at Miami Palmetto Senior High.","major":false,"early":true},
       e("1986-05", "Graduates from Princeton"),
+      { date: "1990", title: "Joins D. E. Shaw", major: true, note: "Rises to senior vice president at the quantitative investment firm before founding Amazon.", source: "https://achievement.org/achiever/jeffrey-p-bezos/" },
       e("1994-07", "Founds Amazon", true),
       e("1995-07", "Amazon.com goes live"),
       e("1997-05", "Amazon goes public", true),
