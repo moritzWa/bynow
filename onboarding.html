@@ -11,11 +11,41 @@
   <main>
     <header>
       <h1>ByNow</h1>
-      <p class="lede">Every new tab puts your life on one timeline next to people who built something big, with an honest estimate of how much time is left. Setup takes two minutes, and everything stays on this computer.</p>
+      <p class="lede">Build your timeline once. Each new tab compares your milestones with people you choose.</p>
     </header>
 
     <section class="card">
-      <h2><span class="n">1</span>About you</h2>
+      <h2>Set up your timeline</h2>
+      <p class="hint">Choose how to build your profile.</p>
+      <div class="tabs" role="group" aria-label="Profile setup method">
+        <button class="tab on" data-mode="agent" aria-pressed="true">Coding agent</button>
+        <button class="tab" data-mode="chat" aria-pressed="false">Chat assistant</button>
+      </div>
+
+      <div id="mode-chat" hidden>
+        <p class="hint">Give this prompt to your chat assistant. Paste its answer below to save your timeline.</p>
+        <textarea id="prompt-chat" class="prompt" readonly rows="9"></textarea>
+        <div class="row"><button class="btn primary" id="copy-chat">Copy prompt</button><span class="hint" id="copied-chat"></span></div>
+        <label class="block">Paste the assistant's answer here
+          <textarea id="paste" rows="8" placeholder='{ "birthdate": "1998-12-01", "events": [ ... ] }'></textarea>
+        </label>
+        <div id="status" class="status" aria-live="polite"></div>
+      </div>
+
+      <div id="mode-agent">
+        <p class="hint">Run Claude Code, Codex or any agent with file access inside this extension's folder and give it this prompt. It writes <code>profile.json</code>. Open a new tab to see your timeline.</p>
+        <textarea id="prompt-agent" class="prompt" readonly rows="11"></textarea>
+        <div class="row"><button class="btn primary" id="copy-agent">Copy prompt</button><span class="hint" id="copied-agent"></span></div>
+      </div>
+      <div id="preview" hidden>
+        <p id="profile-summary"></p>
+        <a class="btn primary" href="newtab.html" target="_blank" rel="noopener">Open my timeline</a>
+        <details><summary>Review or remove events</summary><ul id="events"></ul></details>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Your details</h2>
       <div class="grid">
         <label>First name<input id="name" type="text" placeholder="Alex" autocomplete="off"></label>
         <label>Birthdate<input id="birthdate" type="date"></label>
@@ -27,41 +57,16 @@
     </section>
 
     <section class="card">
-      <h2><span class="n">2</span>Your timeline</h2>
-      <p class="hint">Your AI assistant already knows your story. Copy a prompt, give it to the assistant, and paste its answer back.</p>
-      <div class="tabs" role="tablist">
-        <button class="tab on" data-mode="chat" role="tab">Chat assistant</button>
-        <button class="tab" data-mode="agent" role="tab">Coding agent (writes the file)</button>
-      </div>
-
-      <div id="mode-chat">
-        <textarea id="prompt-chat" class="prompt" readonly rows="9"></textarea>
-        <div class="row"><button class="btn primary" id="copy-chat">Copy prompt</button><span class="hint" id="copied-chat"></span></div>
-        <label class="block">Paste the assistant's answer here
-          <textarea id="paste" rows="8" placeholder='{ "birthdate": "1998-12-01", "events": [ ... ] }'></textarea>
-        </label>
-        <div id="status" class="status" aria-live="polite"></div>
-        <div class="row"><button class="btn primary" id="save">Save and open a new tab</button></div>
-      </div>
-
-      <div id="mode-agent" hidden>
-        <p class="hint">Run Claude Code, Codex or any agent with file access inside this extension's folder and give it this prompt. It writes <code>profile.json</code>; then press Load.</p>
-        <textarea id="prompt-agent" class="prompt" readonly rows="11"></textarea>
-        <div class="row"><button class="btn primary" id="copy-agent">Copy prompt</button><span class="hint" id="copied-agent"></span>
-          <button class="btn" id="load-file">Load profile.json</button></div>
-        <div id="status-file" class="status" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2><span class="n">3</span>Who to compare with</h2>
+      <h2>Who to compare with</h2>
       <div class="grid">
         <label>People per new tab
-          <select id="count"><option value="1">1</option><option value="2">2</option></select>
+          <select id="count"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option></select>
         </label>
       </div>
-      <p class="hint">Rotate through everyone, or check names to rotate through a shortlist.</p>
-      <div id="people" class="people"></div>
+      <details><summary id="selection">Everyone selected</summary>
+        <p><button class="btn" type="button" id="select-all">Select everyone</button></p>
+        <div id="people" class="people"></div>
+      </details>
       <details>
         <summary>Add more people with your AI</summary>
         <label class="block">Who? (comma separated)<input id="who" type="text" placeholder="Ada Lovelace, Jensen Huang, Katalin Karikó"></label>
@@ -75,8 +80,7 @@
     </section>
 
     <footer>
-      <button class="btn" id="saveSettings">Save settings</button>
-      <span class="hint" id="saved"></span>
+      <span class="hint" id="saved" role="status"></span>
       <span class="spacer"></span>
       <button class="btn danger" id="reset">Delete my data</button>
     </footer>

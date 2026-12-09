@@ -33,3 +33,10 @@ footer { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
 .spacer { flex: 1; }
 .btn.danger { color: #b3261e; }
 code { background: var(--grid); padding: 1px 5px; border-radius: 5px; font-size: 12.5px; }
+#preview { border-top: 1px solid var(--grid); margin-top: 20px; }
+#preview a { display: inline-block; text-decoration: none; }
+#preview details { margin-top: 14px; }
+#events { list-style: none; padding: 0; }
+#events li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--grid); }
+#selection { margin: 6px 0 12px; }
+@media (max-width: 640px) { .people { grid-template-columns: 1fr; } }

@@ -8,7 +8,11 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const ext = path.resolve(here, "..");
+// Isolate fixture profiles from the user's unpacked installation.
+const root = path.resolve(here, "..");
+const fixture = fs.mkdtempSync(path.join(os.tmpdir(), "bynow-e2e-"));
+const ext = path.join(fixture, "extension");
+fs.cpSync(root, ext, { recursive:true, filter:p => !['.git','docs','tests','profile.json','local-omissions.json'].includes(path.basename(p)) });
 const out = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), "meanwhile-"));
 fs.mkdirSync(out, { recursive: true });
 const require = createRequire(process.env.PW || "/Users/m/Code/arca-website/package.json");
@@ -27,7 +31,7 @@ const reply = "Sure! Here is your timeline:\n```json\n" + JSON.stringify({
   ],
 }) + "\n```\nWant me to adjust anything?";
 
-const ctx = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.tmpdir(), "mw-profile-")), {
+const ctx = await chromium.launchPersistentContext(path.join(fixture,"chrome"), {
   headless: false,
   viewport: { width: 1440, height: 900 },
   args: ["--headless=new", "--disable-extensions-except=" + ext, "--load-extension=" + ext, "--mute-audio"],
@@ -48,72 +52,64 @@ try {
   await ob.waitForLoadState();
   if (!ob.url().includes("onboarding.html")) fail("onboarding did not open on install: " + ob.url());
 
-  await ob.fill("#birthdate", "1998-12-01");
-  const promptText = await ob.inputValue("#prompt-chat");
-  if (!promptText.includes("My birthdate is 1998-12-01")) fail("prompt did not pick up birthdate");
-
-  await ob.fill("#paste", "not json at all");
-  if (!(await ob.textContent("#status")).includes("Not valid JSON")) fail("bad paste not reported");
-  await ob.fill("#paste", reply);
-  const st = await ob.textContent("#status");
-  console.log("status:", st.replace(/\n/g, " | "));
-  if (!st.includes("6 events")) fail("expected 6 valid events");
-  await ob.screenshot({ path: path.join(out, "onboarding.png"), fullPage: true });
-
-  await ob.click("#save");
-  await ob.waitForTimeout(800);
-  let nt = ctx.pages().find((p) => p.url().includes("newtab.html"));
-  if (!nt) { nt = await ctx.newPage(); await nt.goto("chrome://newtab"); }
-  await nt.waitForSelector("svg.chart", { timeout: 8000 });
-  console.log("new tab url", nt.url());
-  const panels = await nt.locator("svg.chart").count();
-  console.log("panels", panels);
-  if (panels !== 2) fail("expected two default comparisons");
-  const charts = await nt.locator("svg.chart").evaluateAll(nodes => nodes.map(n => ({top:n.getBoundingClientRect().top,bottom:n.getBoundingClientRect().bottom})));
-  if (charts[0].bottom > charts[1].top || charts[1].bottom > nt.viewportSize().height) fail("Stacked charts do not fit: " + JSON.stringify(charts));
-  const age1 = await nt.textContent("#age");
-  await nt.waitForTimeout(3300);
-  const age2 = await nt.textContent("#age");
-  if (age1 === age2) fail("age ticker not ticking");
-
-  await nt.screenshot({ path: path.join(out, "newtab.png") });
-
-  // tooltip on a their-lane major dot
-  const dot = nt.locator("svg.chart").first().locator("g.ev:has(circle.dot.them.major) text.ttl").first();
-  await dot.hover();
-  await nt.waitForTimeout(200);
-  const tipVisible = await nt.locator("#tip").isVisible();
-  if (!tipVisible) fail("tooltip not shown");
-  console.log("tooltip:", (await nt.locator("#tip").innerText()).replace(/\n/g, " | "));
-  await nt.screenshot({ path: path.join(out, "newtab-tooltip.png") });
-
-  // shuffle changes picks (at least renders again without error)
-  await nt.click("#shuffle");
-  await nt.waitForSelector("svg.chart");
-
-  // settings: 1 comparison, reload
-  await ob.bringToFront();
-  await ob.selectOption("#count", "1");
-  await ob.click("#saveSettings");
-  await nt.reload();
-  await nt.waitForSelector("svg.chart");
-  if ((await nt.locator("svg.chart").count()) !== 1) fail("count=1 not applied");
-  const seen = new Set();
+  if (!(await ob.locator('#mode-agent').isVisible())) fail('Coding agent not default');
   const size = await ob.locator('#people input').count();
-  for (let i = 0; i < size + 1; i++) {
-    const tab = await ctx.newPage();
-    await tab.goto('chrome://newtab');
-    const who = await tab.locator('.who').innerText();
-    if (i === 0) await tab.evaluate(() => chrome.storage.local.remove('rotation'));
-    else if (seen.has(who)) fail('Repeated before exhausting rotation: ' + who);
-    else seen.add(who);
-    if (who.includes('Brendan Foody')) await tab.screenshot({path:path.join(out,'foody.png')});
-    await tab.close();
+  if (size < 88 || await ob.locator('#people input:checked').count() !== size) fail('Incomplete default selection');
+  await ob.click('[data-mode="chat"]');
+  await ob.fill('#paste','not JSON');
+  await ob.waitForFunction(() => document.querySelector('#status').textContent.includes('JSON'));
+  await ob.fill('#paste',reply);
+  await ob.waitForFunction(async () => (await chrome.storage.local.get('profile')).profile?.events.length === 6);
+  const nt = await ctx.newPage(); await nt.goto('chrome://newtab');
+  await nt.waitForSelector('.person-row');
+  if (await nt.locator('.person-row.them').count() !== 3 || await nt.locator('.person-row.you').count() !== 1 || await nt.locator('.ruler').count() !== 1) fail('Expected one scale, one personal row and three comparisons');
+  if (await nt.locator('text.sub, .mast, .cap').count()) fail('Secondary copy still visible');
+  const age = await nt.textContent('#age');
+  await nt.waitForFunction(old => document.querySelector('#age').textContent !== old,age,{timeout:1000});
+  if (!/\.\d{10}$/.test(age)) fail('Age precision');
+  await nt.screenshot({path:path.join(out,'newtab.png')});
+  await nt.locator('.person-row.them text.ttl').first().hover();
+  await nt.waitForSelector('#tip:not([hidden])');
+  if (!(await nt.textContent('#tip')).includes('age')) fail('Missing age in detail');
+  await nt.setViewportSize({width:1280,height:720});
+  await nt.waitForTimeout(200);
+  if ((await nt.locator('.chart').boundingBox()).height + (await nt.locator('.chart').boundingBox()).y > 720) fail('Chart exceeds laptop viewport');
+  await ob.selectOption('#count','1');
+  await ob.waitForFunction(async () => (await chrome.storage.local.get('settings')).settings?.count === 1);
+  const seen = new Set();
+  await nt.evaluate(() => chrome.storage.local.remove('rotation'));
+  for (let i=0;i<size;i++) {
+    await nt.reload(); await nt.waitForSelector('.person-row.them');
+    const name = await nt.locator('.person-row.them .row-name').textContent();
+    if (seen.has(name)) fail('Repeated '+name);
+    seen.add(name);
   }
-  console.log('Distinct people in a full rotation:', seen.size);
+  console.log('Distinct people in a full rotation:',seen.size);
+  // A three-person shortlist gives the documentation a reproducible comparison.
+  await nt.evaluate(() => chrome.storage.local.set({settings:{count:3,layoutVersion:2,pinned:['larry-page','sabrina-gonzalez-pasterski','brendan-foody']}}));
+  await nt.setViewportSize({width:1440,height:900});
+  await nt.reload(); await nt.waitForSelector('.person-row.them');
+  if (await nt.locator('.person-row.them').count() !== 3) fail('Selected shortlist did not render');
+  await nt.screenshot({path:path.join(out,'shared-timeline.png')});
+  await ob.reload(); await ob.click('#selection');
+  await ob.click('#select-all');
+  await ob.waitForFunction(async () => (await chrome.storage.local.get('settings')).settings?.pinned.length === 0);
+  // A coding agent edits the local file: import it even when a chat profile exists.
+  const profile = JSON.parse(fs.readFileSync(path.join(ext,'sample/sample-profile.json'),'utf8'));
+  profile.name = 'File fixture';
+  fs.writeFileSync(path.join(ext,'profile.json'), JSON.stringify(profile));
+  await nt.reload(); await nt.waitForSelector('.person-row.you[aria-label="File fixture"]');
+  // Browser-only changes survive later tabs if the file has not changed.
+  await nt.evaluate(async () => {const {profile} = await chrome.storage.local.get('profile'); profile.name='Edited fixture'; await chrome.storage.local.set({profile});});
+  await nt.reload(); await nt.waitForSelector('.person-row.you[aria-label="Edited fixture"]');
+  fs.writeFileSync(path.join(ext,'local-omissions.json'), JSON.stringify([{birthdate:profile.birthdate,date:profile.events[0].date,titleContains:profile.events[0].title}]));
+  await nt.reload(); await nt.waitForSelector('.person-row');
+  const after = await nt.evaluate(async () => (await chrome.storage.local.get('profile')).profile.events.length);
+  if (after !== profile.events.length-1) fail('Local omission not applied');
   console.log(process.exitCode ? "E2E FAILED" : "E2E OK");
 } catch (e) {
   fail(e.stack || e);
 } finally {
   await ctx.close();
+  fs.rmSync(fixture,{recursive:true,force:true});
 }

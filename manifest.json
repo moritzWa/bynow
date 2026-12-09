@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "ByNow",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "ByNow, at your age: your life on one timeline next to people who built something big, with an honest estimate of the time left.",
   "icons": {
     "16": "icons/icon16.png",
