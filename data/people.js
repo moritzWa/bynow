@@ -1,3 +1,4 @@
+import { ORIGINAL_ADDITIONS } from "./age-motivation.js";
 // Built-in comparison people. Dates come from public biographies; year-only or
 // month-only dates are plotted mid-year / mid-month. major = a milestone worth a label.
 // Same shape the AI prompt asks for when you add your own people.
@@ -171,4 +172,5 @@ export const PEOPLE = [
       e("1933-10", "Settles in Princeton"),
     ],
   },
+  ...ORIGINAL_ADDITIONS,
 ];

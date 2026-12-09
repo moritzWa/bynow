@@ -38,7 +38,10 @@ tests/e2e.mjs                  loads the real extension in Chromium and runs onb
 tools/shot.sh                  headless screenshot of a page
 ```
 
+## Default roster
+
+All 84 individuals in the [original Age-Motivation cards](https://github.com/moritzWa/age-motivation/blob/e3db57a082f854fca9bad64a65e07b2940288e42/src/Components/successfulPeopleData.ts) are included. The original has 97 cards with 83 distinct name labels; Larry Page and Sergey Brin shared one label. Each has a separate timeline here. The upstream spellings “Isaak Newton” and “Austin Russel” map to Isaac Newton and Austin Russell. Brendan Foody, Jensen Huang, Peter Thiel, and Warren Buffett bring the default rotation to 88. An optional personal shortlist only changes what that user sees.
+
 ## Open questions
 
-- Which people ship by default, and whether to let users add their own from a shared list.
 - Whether the user's lane should zoom in on the last ~10 years so recent events are not crowded.

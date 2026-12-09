@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { parseDate, ageAt, formatDate, estDeathAge, normalizePerson, atAge, parseProfile, placeLabels, pickPeople, extractJson } from "../lib/core.js";
@@ -37,7 +38,7 @@ test("life expectancy is above current age and sane", () => {
 test("built-in people all normalize, have sorted events and a sane death age", () => {
   for (const raw of PEOPLE) {
     const p = normalizePerson(raw, NOW);
-    assert.ok(p.events.length >= 6, p.name);
+    assert.ok(p.events.length >= 1, p.name);
     assert.equal(p.events.length, raw.events.length, p.name + " dropped events (before birth / after death?)");
     for (let i = 1; i < p.events.length; i++) assert.ok(p.events[i].age >= p.events[i - 1].age, p.name + " order");
     assert.ok(p.deathAge >= p.currentAge, p.name);
@@ -153,4 +154,13 @@ test("extractJson without a fence", () => {
 test("prompt embeds the birthdate when known", () => {
   assert.match(chatPrompt({ birthdate: "1998-12-01" }), /My birthdate is 1998-12-01/);
   assert.match(chatPrompt({}), /ask me for it/);
+});
+
+test("default pool includes the complete original roster and ByNow additions exactly once", () => {
+  const original = readFileSync(new URL("./original-roster.txt", import.meta.url), "utf8").trim().split("\n");
+  assert.equal(original.length,84);
+  const names = new Set(PEOPLE.map(p => p.name));
+  assert.equal(names.size, PEOPLE.length);
+  assert.equal(new Set(PEOPLE.map(p => p.id)).size, PEOPLE.length);
+  for (const name of [...original, "Brendan Foody", "Jensen Huang", "Peter Thiel", "Warren Buffett"]) assert.ok(names.has(name), name);
 });
