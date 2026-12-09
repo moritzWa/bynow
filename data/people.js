@@ -6,10 +6,9 @@ import { ORIGINAL_ADDITIONS } from "./age-motivation.js";
 const e = (date, title, major = false, note = "") => ({ date, title, major, note });
 
 export const PEOPLE = [
-  // Birth year only. Milestone ages for Foody are approximate.
-  // https://geniuses.club/prodigies/brendan-foody
-  // https://getleadwave.io/dossier/mercor-ceo
-  { id: "brendan-foody", name: "Brendan Foody", born: "2003", sex: "male", tagline: "Mercor · approximate ages", events: [
+  // Forbes' public profile data gives birthDate 1049241600000 (2003-04-02 UTC).
+  // https://www.forbes.com/forbesapi/person/brendan-foody
+  { id: "brendan-foody", name: "Brendan Foody", born: "2003-04-02", sex: "male", tagline: "Mercor", events: [
     e("2023-01", "Co-founds Mercor", true),
     e("2023", "Leaves Georgetown to build Mercor"),
     e("2024", "Receives a Thiel Fellowship"),
