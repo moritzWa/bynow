@@ -12,7 +12,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 
 const measureCtx = document.createElement("canvas").getContext("2d");
 function textWidth(text, major) {
-  measureCtx.font = (major ? "650 " : "400 ") + "13px Inter, system-ui, sans-serif";
+  measureCtx.font = (major ? "500 " : "400 ") + "13px Inter, system-ui, sans-serif";
   return measureCtx.measureText(text).width;
 }
 
@@ -142,16 +142,19 @@ function lane({ person, who, y, dir, x, levels, W, now, user }) {
     s += `<circle class="now-ring" cx="${x(now)}" cy="${y}" r="7" style="stroke:var(--${who})"/>`;
   }
 
-  // events
+  // Among equally important milestones, emphasize the one closest to your age.
+  const majors = person.events.filter(e => e.major);
+  const featured = (majors.length ? majors : person.events).reduce((best, e) =>
+    !best || Math.abs(e.age - user.currentAge) < Math.abs(best.age - user.currentAge) ? e : best, null);
   const items = person.events.map((e, i) => ({
-    key: i, x: x(e.age), priority: e.major ? 0 : 1,
+    key: i, x: x(e.age), priority: e === featured ? 0 : e.major ? 1 : 2,
     w: textWidth(e.title, e.major),
   }));
   const placed = placeLabels(items, { levels, minX: x(0), maxX: W - 6 });
   person.events.forEach((e, i) => {
     const ex = x(e.age);
     const pl = placed.get(i);
-    let g = `<g class="ev" tabindex="0" data-tip="${tipId(eventTip(person, e, who, user))}">`;
+    let g = `<g class="ev milestone ${e === featured ? "featured" : e.major ? "supporting" : "minor"}" tabindex="0" data-tip="${tipId(eventTip(person, e, who, user))}">`;
     if (pl) {
       const anchor = pl.anchor, tx = ex + (anchor === "start" ? 5 : -5);
       {

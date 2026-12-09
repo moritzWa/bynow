@@ -2,7 +2,7 @@
 
 .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 6px; }
 .stats { display: flex; align-items: baseline; gap: 36px; flex-wrap: wrap; }
-.stat .num { font-size:clamp(26px,3vw,40px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.stat .num { font-size:clamp(26px,3vw,40px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.05; font-variant-numeric: tabular-nums; }
 .stat .num.you { color: var(--you); min-width: 6.2ch; }
 .stat .lbl { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
 .actions { display: flex; gap: 8px; }
@@ -11,7 +11,7 @@ svg.chart { display: block; width: 100%; height: auto; overflow: visible; }
 svg text { font-family: inherit; fill: var(--ink); }
 .grid { stroke: var(--grid); stroke-width: 1; }
 .axis { stroke: var(--tick); stroke-width: 1; }
-.tick-lbl { font-size: 11px; font-weight: 600; fill: var(--muted); text-anchor: middle; }
+.tick-lbl { font-size: 11px; font-weight: 450; fill: var(--muted); text-anchor: middle; }
 .lane-them { stroke: var(--them); }
 .lane-you { stroke: var(--you); }
 .lane { stroke-width: 3; stroke-linecap: round; fill: none; }
@@ -24,11 +24,14 @@ svg text { font-family: inherit; fill: var(--ink); }
 .dot.you { stroke: var(--you); } .dot.you.major { fill: var(--you); }
 .lbl-them { fill: var(--them) !important; }
 .lbl-you { fill: var(--you) !important; }
+.milestone.supporting { opacity: .76; }
+.milestone.minor { opacity: .62; }
+.milestone:hover, .milestone:focus, .milestone.featured { opacity: 1; }
 .ttl { font-size: 13px; }
-.ttl.major { font-weight: 650; }
+.ttl.major { font-weight: 500; }
 .same { stroke: var(--you); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.55; }
 .now-ring { fill: var(--bg); stroke-width: 2.5; }
-.end-lbl { font-size: 11px; font-weight: 600; }
+.end-lbl { font-size: 11px; font-weight: 450; }
 .hit { fill: transparent; cursor: pointer; }
 g.ev:hover .dot, g.ev:focus .dot { stroke-width: 3; }
 g.ev:focus { outline: 1px dotted var(--muted); }
@@ -44,17 +47,17 @@ g.ev:focus { outline: 1px dotted var(--muted); }
   padding: 10px 12px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14); font-size: 13px;
 }
 #tip[hidden] { display: none; }
-#tip .t-who { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+#tip .t-who { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
 #tip .t-who.them { color: var(--them); } #tip .t-who.you { color: var(--you); }
-#tip .t-title { font-weight: 650; font-size: 14px; margin: 2px 0; }
+#tip .t-title { font-weight: 500; font-size: 14px; margin: 2px 0; }
 #tip .t-note { color: var(--muted); }
 #tip .t-date { color: var(--muted); font-size: 12px; margin-top: 4px; }
-#tip .t-cmp { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--grid); font-weight: 600; color: var(--you); }
+#tip .t-cmp { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--grid); font-weight: 450; color: var(--you); }
 
 .head { align-items:center; padding:10px 0 28px; }
 .actions button { background:transparent; border:0; color:var(--muted); font-size:20px; width:34px; height:34px; cursor:pointer; }
 .actions button:hover, .actions button:focus-visible { color:var(--you); }
-.row-name { font-size:16px; font-weight:650; }
+.row-name { font-size:16px; font-weight:500; }
 .chart-scroll { overflow-x:auto; }
 svg.chart { min-width:860px; }
 .grid { opacity:.68; }
