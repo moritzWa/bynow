@@ -26,10 +26,16 @@ svg text { font-family: inherit; fill: var(--ink); }
 .dot.you { stroke: var(--you); } .dot.you.major { fill: var(--you); }
 .lbl-them { fill: var(--them) !important; }
 .lbl-you { fill: var(--you) !important; }
-.milestone.supporting { opacity: .76; }
-.milestone.minor { opacity: .62; }
-.milestone:hover, .milestone:focus, .milestone.featured { opacity: 1; }
-.ttl { font-size: 13px; paint-order: stroke fill; stroke: white; stroke-width: 3px; stroke-linejoin: round; }
+.milestone { --emphasis: 1; }
+.milestone.supporting { --emphasis: .76; }
+.milestone.minor { --emphasis: .62; }
+.milestone:hover, .milestone:focus { --emphasis: 1; }
+.milestone .dot { opacity: var(--emphasis); }
+.milestone .lead { opacity: calc(.45 * var(--emphasis)); }
+/* Fade the lettering, not its white halo. The guide recedes behind every label. */
+.ttl { font-size: 13px; fill-opacity: var(--emphasis); paint-order: stroke fill;
+  stroke: white; stroke-width: 4px; stroke-linejoin: round;
+  filter: drop-shadow(0 0 1.5px white); }
 .ttl.major { font-weight: 500; }
 .same { stroke: var(--you); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.55; }
 .now-ring { fill: var(--bg); stroke-width: 2.5; }
