@@ -97,8 +97,22 @@ function chart(user, width) {
   const gutter = Math.min(185, Math.round(width * .15));
   const x = a => gutter + a / limit * (width - gutter - MR);
   const spacing = Math.min(140, Math.max(102, (window.innerHeight - 178) / people.length));
-  const height = 40 + spacing * people.length;
-  const lineY = i => 12 + spacing * (i+1);
+  const rows = people.map(person => {
+    const items = person.events.map((e,key) => ({key, x:x(e.age), w:textWidth(shortLabels.get(e.title) ?? e.title,e.major)}));
+    const placed = placeLabels(items,{minX:gutter,maxX:width-6});
+    const highest = Math.max(0,...Array.from(placed.values(), p => p.level));
+    return {minimum:64 + highest * LH,items,placed};
+  });
+  const required = rows.reduce((sum,row) => sum + row.minimum, 0);
+  const desiredSlack = rows.reduce((sum,row) => sum + Math.max(0,spacing-row.minimum),0);
+  const share = Math.min(1,Math.max(0,spacing * people.length-required) / (desiredSlack || 1));
+  let bottom = 12;
+  for (const row of rows) {
+    bottom += row.minimum + share * Math.max(0,spacing-row.minimum);
+    row.y = bottom;
+  }
+  const height = bottom + 28;
+  const lineY = i => rows[i].y;
   let svg = '<svg class="chart" role="group" aria-label="Life timelines aligned by age" viewBox="0 0 '+width+' '+height+'">';
   svg += '<g class="ruler" aria-label="Age scale">';
   for (let age = 0; age <= limit; age += 5) {
@@ -119,13 +133,13 @@ function chart(user, width) {
     }
     const label = lines.map((line,j) => '<tspan x="0" dy="'+(j ? 17 : 0)+'">'+esc(line)+'</tspan>').join('');
     svg += '<g class="person-row '+who+'" aria-label="'+esc(person.name)+'"><text class="row-name lbl-'+who+'" y="'+(y+5-8*(lines.length-1))+'">'+label+'</text>';
-    svg += lane({person,who,y,dir:-1,x,levels:spacing < 120 ? 2 : 3,W:width,now:person.deceased ? null : person.currentAge,user});
+    svg += lane({person,who,dir:-1,x,...rows[i],W:width,now:person.deceased ? null : person.currentAge,user});
     svg += '</g>';
   });
   return svg + '</svg>';
 }
 
-function lane({ person, who, y, dir, x, levels, W, now, user }) {
+function lane({ person, who, y, dir, x, items, placed, W, now, user }) {
   const cls = "lane-" + who;
   const endAge = person.deathAge;
   const liveEnd = now === null ? person.currentAge : Math.min(now, endAge);
@@ -155,27 +169,19 @@ function lane({ person, who, y, dir, x, levels, W, now, user }) {
   const majors = person.events.filter(e => e.major);
   const featured = (majors.length ? majors : person.events).reduce((best, e) =>
     !best || Math.abs(e.age - user.currentAge) < Math.abs(best.age - user.currentAge) ? e : best, null);
-  const items = person.events.map((e, i) => ({
-    key: i, x: x(e.age), priority: e === featured ? 0 : e.major ? 1 : 2,
-    w: textWidth(shortLabels.get(e.title) ?? e.title, e.major),
-  }));
-  const placed = placeLabels(items, { levels, minX: x(0), maxX: W - 6 });
+  let leaders = "", markers = "";
   person.events.forEach((e, i) => {
     const ex = x(e.age);
     const pl = placed.get(i);
     let g = `<g class="ev milestone ${e === featured ? "featured" : e.major ? "supporting" : "minor"}" tabindex="0" data-tip="${tipId(eventTip(person, e, who, user))}">`;
-    if (pl) {
-      const anchor = pl.anchor, tx = ex + (anchor === "start" ? 5 : -5);
-      {
-        const bottom = y - 12 - pl.level * LH;
-        g += `<path class="lead ${cls}" fill="none" d="M${ex} ${y - 6} V${bottom + 2} H${tx + (anchor === "start" ? 1 : -1) * items[i].w}"/>`;
-        g += `<text class="ttl${e.major ? " major" : ""}" x="${tx}" y="${bottom - 1}" text-anchor="${anchor}">${esc(shortLabels.get(e.title) ?? e.title)}</text>`;
-      }
-    }
+    const {anchor, tx, level} = pl;
+    const bottom = y - 12 - level * LH;
+    leaders += `<path class="lead ${cls}" fill="none" d="M${ex} ${y - 6} V${bottom + 2} H${tx + (anchor === "start" ? 1 : -1) * items[i].w}"/>`;
+    g += `<text class="ttl${e.major ? " major" : ""}" x="${tx}" y="${bottom - 1}" text-anchor="${anchor}">${esc(shortLabels.get(e.title) ?? e.title)}</text>`;
     g += `<circle class="dot ${who}${e.major ? " major" : ""}" cx="${ex}" cy="${y}" r="${e.major ? 5.5 : 4}"/><circle class="hit" cx="${ex}" cy="${y}" r="11"/></g>`;
-    s += g;
+    markers += g;
   });
-  return s;
+  return s + leaders + markers;
 }
 
 

@@ -126,7 +126,7 @@ test("parseProfile imports custom people", () => {
   assert.equal(r.profile.people[0].id, "ada-lovelace");
 });
 
-test("placeLabels: no overlaps on a level, strong-priority first, poles respected", () => {
+test("placeLabels: every clustered event gets a level without overlap", () => {
   const items = [
     { key: "a", x: 100, w: 120, priority: 0 },
     { key: "b", x: 130, w: 120, priority: 0 },
@@ -138,7 +138,7 @@ test("placeLabels: no overlaps on a level, strong-priority first, poles respecte
   const spans = {};
   for (const it of items) {
     const p = r.get(it.key);
-    if (!p) continue;
+    assert.ok(p);
     (spans[p.level] ||= []).push([it.x, it.x + it.w, it.key]);
   }
   for (const list of Object.values(spans)) {
@@ -148,8 +148,8 @@ test("placeLabels: no overlaps on a level, strong-priority first, poles respecte
   assert.equal(r.get("d").level, 0);
   assert.equal(r.get("c").level, 1);
   assert.equal(r.get("b").level, 2);
-  assert.equal(r.get("a"), null);
-  assert.equal(r.get("m"), null);
+  assert.ok(r.get("a").level > r.get("d").level);
+  assert.equal(r.size, items.length);
 });
 
 test("placeLabels flips near the right edge", () => {
