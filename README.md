@@ -19,7 +19,7 @@ The 89 timelines include early accomplishments as well as the famous ones. Befor
 
 ## Add your timeline
 
-**With a coding agent:** Copy the prompt from Setup and run it in the extension folder. The agent writes `profile.json`. Open another tab to load it.
+**With a coding agent:** Copy the prompt from Setup and give it to your agent. Under **Coding agent → Import profile.json**, choose the file the agent saved. For an unpacked installation, you can also save the file beside `manifest.json` and open a new tab to load it.
 
 **With a chat assistant:** Choose **Chat assistant** in Setup, copy its prompt, then paste the JSON reply back. Valid entries save automatically. You can review and remove individual events.
 

@@ -33,9 +33,14 @@
       </div>
 
       <div id="mode-agent">
-        <p class="hint">Run Claude Code, Codex or any agent with file access inside this extension's folder and give it this prompt. It writes <code>profile.json</code>. Open a new tab to see your timeline.</p>
+        <p class="hint">Give this prompt to Claude Code, Codex or another coding agent. It saves <code>profile.json</code> on your computer. Choose that file below to import your timeline.</p>
         <textarea id="prompt-agent" class="prompt" readonly rows="11"></textarea>
         <div class="row"><button class="btn primary" id="copy-agent">Copy prompt</button><span class="hint" id="copied-agent"></span></div>
+        <label class="block">Import profile.json
+          <input id="profile-file" type="file" accept=".json,application/json">
+        </label>
+        <div id="status-file" class="status" aria-live="polite"></div>
+        <p class="hint">Using an unpacked extension? Save <code>profile.json</code> beside <code>manifest.json</code> and open a new tab to import it automatically.</p>
       </div>
       <div id="preview" hidden>
         <p id="profile-summary"></p>

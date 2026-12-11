@@ -76,12 +76,28 @@ function importPaste() {
   let raw;
   try { raw = extractJson(text); }
   catch (e) { return say("status", "bad", "Not valid JSON: " + e.message); }
+  saveImport(raw, rev, "status");
+}
+async function importFile() {
+  const input = $("profile-file"), file = input.files[0];
+  if (!file) return;
+  input.value = ""; // Allow selecting the same file again after an edit.
+  const rev = ++revision;
+  say("status-file", "", "Reading " + file.name + "…");
+  try {
+    const raw = JSON.parse(await file.text());
+    if (rev === revision) saveImport(raw, rev, "status-file");
+  } catch (e) {
+    if (rev === revision) say("status-file", "bad", "Could not import " + file.name + ": " + e.message);
+  }
+}
+function saveImport(raw, rev, status) {
   const defaults = form();
   // A supplied null means average life expectancy or automatic death age.
   for (const key of ["sex", "estDeathAge"]) if (raw && Object.hasOwn(raw, key)) delete defaults[key];
   const r = parseProfile(raw, defaults);
-  if (!r.ok) return say("status", "bad", r.errors.join("\n"));
-  say("status", "", "Saving…");
+  if (!r.ok) return say(status, "bad", r.errors.join("\n"));
+  say(status, "", "Saving…");
   queue(async () => {
     if (rev !== revision) return;
     const latest = await getAll(["profile"]);
@@ -89,8 +105,8 @@ function importPaste() {
     const people = mergePeople(latest.profile?.people || [], profile.people || []);
     if (people.length) profile.people = people;
     await setAll({ profile }); stored.profile = profile; displayProfile();
-    if (rev === revision) say("status", r.warnings.length ? "warn" : "ok", ["Saved. " + profile.events.length + " events.", ...r.warnings].join("\n"));
-  }, "status");
+    if (rev === revision) say(status, r.warnings.length ? "warn" : "ok", ["Saved. " + profile.events.length + " events.", ...r.warnings].join("\n"));
+  }, status);
 }
 function saveSettings(e) {
   const boxes = [...$("people").querySelectorAll("input")];
@@ -153,6 +169,7 @@ async function init() {
     $(id).onchange = () => changeDetail(id, key);
   }
   $("who").oninput = refreshPrompts; $("paste").oninput = importPaste;
+  $("profile-file").onchange = importFile;
   for (const mode of ["chat", "agent", "people"]) $("copy-" + mode).onclick = async () => {
     try { await navigator.clipboard.writeText($("prompt-" + mode).value); $("copied-" + mode).textContent = "Copied."; }
     catch { $("prompt-" + mode).select(); $("copied-" + mode).textContent = "Copy the selected prompt."; }
