@@ -1,7 +1,7 @@
 import { shortLabels } from "./data/short-labels.js";
 import { countSetting, visibleCount } from "./lib/layout.js";
 import {
-  parseDate, ageAt, formatDate, formatAge, normalizePerson, placeLabels, parseProfile,
+  parseDate, ageAt, formatDate, formatAge, normalizePerson, placeLabels, parseProfile, chartMilestones,
 } from "./lib/core.js";
 import { PEOPLE } from "./data/people.js";
 import { getAll, setAll, openSetup } from "./lib/storage.js";
@@ -92,7 +92,7 @@ async function shuffle(extend = false) {
 }
 
 function chart(user, width) {
-  const people = [user, ...picks.slice(0, capacity())];
+  const people = [user, ...picks.slice(0, capacity())].map(person => ({...person, events: chartMilestones(person.events)}));
   const limit = Math.ceil(Math.max(80, ...people.map(p => p.deathAge)) / 10) * 10;
   const gutter = Math.min(185, Math.round(width * .15));
   const x = a => gutter + a / limit * (width - gutter - MR);

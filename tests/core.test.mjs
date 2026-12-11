@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { parseDate, ageAt, formatDate, estDeathAge, normalizePerson, atAge, parseProfile, placeLabels, pickPeople, extractJson } from "../lib/core.js";
 import { PEOPLE } from "../data/people.js";
+import { chartMilestones } from "../lib/core.js";
 import { chatPrompt } from "../lib/prompts.js";
 
 const NOW = new Date(Date.UTC(2026, 11, 7));
@@ -62,6 +63,14 @@ test("every built-in timeline has a sourced early milestone before a later achie
       assert.equal(person.events.filter(other => other.date === e.date && other.title === e.title).length, 1, person.name);
     }
   }
+});
+
+test("the chart summarizes a full profile without changing its saved milestones", () => {
+  const all = normalizePerson(PEOPLE.find(p => p.id === "mark-zuckerberg"), NOW).events;
+  const original = structuredClone(all);
+  assert.deepEqual(chartMilestones(all).map(e => e.title), ["Launches Facebook", "Buys Instagram for $1B", "Facebook goes public", "Buys WhatsApp for $19B"]);
+  assert.deepEqual(all, original);
+  assert.deepEqual(chartMilestones(all.slice(0,2)), all.slice(0,2));
 });
 
 test("known ages", () => {
