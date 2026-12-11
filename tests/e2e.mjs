@@ -101,7 +101,15 @@ try {
   await ob.reload(); await ob.click('#selection');
   await ob.click('#select-all');
   await ob.waitForFunction(async () => (await chrome.storage.local.get('settings')).settings?.pinned.length === 0);
-  // A coding agent edits the local file: import it even when a chat profile exists.
+  // Store installs import a user-selected file without an extension-root profile.
+  const pick = data => ob.locator('#profile-file').setInputFiles({name:'profile.json', mimeType:'application/json', buffer:Buffer.from(data)});
+  await pick('not JSON');
+  await ob.waitForSelector('#status-file.bad');
+  if ((await ob.evaluate(async () => (await chrome.storage.local.get('profile')).profile.name)) !== 'Alex') fail('Invalid file replaced the saved profile');
+  await pick(JSON.stringify({name:'Picker fixture',birthdate:'1998-12-01',events:[{date:'2020',title:'Starts college'}]}));
+  await ob.waitForFunction(() => document.querySelector('#profile-summary').textContent.includes('Picker fixture'));
+  await nt.reload(); await nt.waitForSelector('.person-row.you[aria-label="Picker fixture"]');
+  // A coding agent edits the unpacked extension's local file: import the change.
   const profile = JSON.parse(fs.readFileSync(path.join(ext,'sample/sample-profile.json'),'utf8'));
   profile.name = 'File fixture';
   fs.writeFileSync(path.join(ext,'profile.json'), JSON.stringify(profile));
